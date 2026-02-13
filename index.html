@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever my Valentine Wairimu ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+--rose:#ff2e75;
+--soft:#ff9bb8;
+--dark:#0a0005;
+--glass:rgba(255,255,255,0.08);
+--heartbeat:#ff2e75;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#0a0005;color:white;overflow-x:hidden;position:relative;}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 20px;text-align:center;position:relative;opacity:0;transition:2s;}
+h2{font-family:'Cinzel',serif;margin-bottom:20px;}
+.card{background:var(--glass);backdrop-filter:blur(15px);padding:35px;border-radius:25px;max-width:700px;line-height:1.9;margin-top:20px;}
+button{padding:14px 30px;border:none;border-radius:30px;background:linear-gradient(45deg,var(--rose),var(--soft));color:white;font-weight:600;margin-top:20px;cursor:pointer;transition:0.3s;}
+button:hover{transform:scale(1.05);}
+.gallery{display:flex;overflow-x:auto;gap:20px;padding:20px 0;}
+.gallery img{width:260px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.7);cursor:pointer;}
+.whisper{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.6);padding:10px 20px;border-radius:20px;font-size:13px;opacity:0;transition:.5s;z-index:3;}
+.fade{opacity:0;animation:fadeIn 3s forwards;}
+@keyframes fadeIn{to{opacity:1}}
+.signature{font-family:'Great Vibes', cursive;font-size:40px;color:#ff9bb8;text-shadow:0 0 20px #ff2e75;margin-top:20px;}
+
+/* Hearts animation */
+#hearts{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:1;opacity:0;transition:2s;}
+.heart{position:absolute;width:15px;height:15px;background:red;transform:rotate(45deg);opacity:0.7;animation:floatUp linear infinite;}
+.heart:before,.heart:after{content:'';position:absolute;width:15px;height:15px;background:red;border-radius:50%;}
+.heart:before{top:-7.5px;left:0;}
+.heart:after{left:-7.5px;top:0;}
+@keyframes floatUp{0%{transform:translateY(0) rotate(45deg);opacity:0.7;}100%{transform:translateY(-1200px) rotate(45deg);opacity:0;}}
+
+/* Landing greeting */
+#greeting{position:fixed;top:0;left:0;width:100%;height:100%;background:#0a0005;display:flex;justify-content:center;align-items:center;z-index:10;cursor:pointer;flex-direction:column;}
+#greeting span{font-family:'Cinzel', serif;font-size:36px;color:#ff2e75;text-shadow:0 0 30px #ff9bb8;animation:pulse 1.5s infinite;text-align:center;padding:20px;}
+@keyframes pulse{0%{transform:scale(1);opacity:0.8;}50%{transform:scale(1.1);opacity:1;}100%{transform:scale(1);opacity:0.8;}}
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<!-- Landing Screen -->
+<div id="greeting"><span>🌹 Click to Enter My World 🌹<br>Happy Valentine’s Day, Babyy, Wairimu!</span></div>
+
+<audio id="bgMusic" src="Daniel Caesar - Always.mp3" loop></audio>
+<audio id="heartbeat" src="heartbeat.mp3" loop></audio>
+
+<header style="opacity:0;">
+<h1>This For you Wairimu ❤️</h1>
+<p>Private. Intentional. Forever.</p>
+</header>
+
+<section>
+<h2>Welcome, Babyy, Wairimu</h2>
+<div class="card" id="landingCard"></div>
+</section>
+
+<section>
+<h2>Our Story — August 18th, 2024</h2>
+<div class="card" id="storyCard"></div>
+</section>
+
+<section>
+<h2>Playful & Flirty Chapter</h2>
+<div class="card" id="chapter2"></div>
+<button onclick="toggleMode()">Switch Energy</button>
+</section>
+
+<section>
+<h2>Our Moments 📸</h2>
+<div class="card">
+<div class="gallery">
+<img src="image4.jpg" onclick="showPicMessage(0)">
+<img src="image2.jpg" onclick="showPicMessage(1)">
+<img src="image 3.jpg" onclick="showPicMessage(2)">
+<img src="image 7.jpg" onclick="showPicMessage(3)">
+</div>
+<p id="picMessage" style="margin-top:15px;font-style:italic;"></p>
+</div>
+</section>
+
+<section>
+<h2>Our Chemistry</h2>
+<div class="card">
+<button onclick="increase()">Build It</button>
+<p id="chemistry">0%</p>
+</div>
+</section>
+
+<section id="secret" style="display:none;">
+<h2>Unlocked Secrets</h2>
+<div class="card" id="secretCard"></div>
+</section>
+
+<section>
+<h2>Intentional Forever</h2>
+<div class="card" id="foreverCard"></div>
+</section>
+
+<section>
+<h2>Lock Us in Forever 💍</h2>
+<button onclick="lockForever()">Tap Here</button>
+<p id="foreverText" style="margin-top:20px;"></p>
+</section>
+
+<section class="fade">
+<h2>Signed</h2>
+<p>Wairimu, you are chosen. Always.</p>
+<p class="signature">Brayson Mania — your mannz ❤️</p>
+</section>
+
+<div class="whisper" id="whisper"></div>
+
+<script>
+// Hearts hidden until click
+for(let i=0;i<100;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=3+Math.random()*5+"s";
+heart.style.width=10+Math.random()*25+"px";
+heart.style.height=10+Math.random()*25+"px";
+document.getElementById("hearts").appendChild(heart);
+}
+
+// Greeting click
+const greeting=document.getElementById('greeting');
+const sections=document.querySelectorAll('section, header');
+const hearts=document.getElementById('hearts');
+const bgMusic=document.getElementById('bgMusic');
+const heartbeat=document.getElementById('heartbeat');
+
+greeting.addEventListener('click',()=>{
+  greeting.style.display='none';
+  sections.forEach((sec,i)=>{
+    setTimeout(()=>{sec.style.opacity=1;},i*600);
+  });
+  hearts.style.opacity=1;
+  bgMusic.play().catch(()=>{}); 
+  heartbeat.play().catch(()=>{});
+  startStory();
+});
+
+// Story content
+const landingCard=document.getElementById('landingCard');
+const storyCard=document.getElementById('storyCard');
+const foreverCard=document.getElementById('foreverCard');
+const secretCard=document.getElementById('secretCard');
+
+const chapters = [
+{
+title:"Our Story — August 18th, 2024",
+lines:[
+"August 18th, 2024.",
+"My birthday.",
+"Out of all the days in the year… that’s the day we started.",
+"Funny how the day I was born became the day something new in me was born too.",
+"I didn’t just turn a year older.",
+"I chose you.",
+"And you chose me.",
+"And that choice changed everything.",
+"It wasn’t loud.",
+"It wasn’t some movie scene with fireworks in the sky.",
+"It was quiet.",
+"Intentional.",
+"Real.",
+"From that day, August 18th stopped being just my birthday.",
+"It became our day.",
+"The day we decided to build something.",
+"And we’ve grown since then.",
+"Through late-night talks.",
+"Through little misunderstandings.",
+"Through reassurance.",
+"Through learning each other.",
+"We didn’t just fall in love.",
+"We’ve been learning how to love each other properly.",
+"Learning your insecurities.",
+"Learning what makes you smile.",
+"Learning how you need reassurance sometimes.",
+"Learning how you want to feel chosen.",
+"And every time something tested us…",
+"We stayed.",
+"Not because it was always easy.",
+"But because we decided we’re not temporary.",
+"August 18th, 2024 wasn’t just the start of a relationship.",
+"It was the start of growth.",
+"The start of intention.",
+"The start of “us.”",
+"And one day, when we look back at everything…",
+"We’ll smile and say,",
+"“Imagine it all started on your birthday.”",
+"And I’ll say,",
+"Best gift I ever received was you."
+]
+},
+{
+title:"Tease & Play",
+lines:[
+"Babyy… you make my mind wander in the best ways.",
+"My Love, the way you look at me is dangerous.",
+"Momma, I want to chase you, tease you, hold you.",
+"Wairimu… quiet intensity is our playground."
+]
+},
+{
+title:"Promises & Intentions",
+lines:[
+"Babyy, I am intentional. Always here for you.",
+"My Love, I won’t impress with gifts, I’ll impress with presence.",
+"Momma, stability will come, and with it, I’ll spoil you.",
+"Wairimu… this space is built because you’re worth it."
+]
+},
+{
+title:"Future Fantasies",
+lines:[
+"Babyy, imagine us walking city lights at night.",
+"My Love, holding hands, teasing smiles under Nairobi skies.",
+"Momma, quiet apartments, soft music, just us.",
+"Wairimu… forever isn’t enough for what I feel."
+]
+}
+];
+
+let chapterIndex=0,lineIndex=0;
+function startStory(){
+landingCard.innerText="Soft whispers float around you… every word is for you, Babyy, My Love, Momma, Wairimu.";
+setTimeout(showLine,1200);
+}
+
+function showLine(){
+if(chapterIndex<chapters.length){
+let chapter=chapters[chapterIndex];
+if(lineIndex<chapter.lines.length){
+storyCard.innerHTML+=chapter.lines[lineIndex]+"<br>";
+lineIndex++;
+setTimeout(showLine,1000);
+}else{
+chapterIndex++;
+lineIndex=0;
+setTimeout(showLine,800);
+}
+}else{
+foreverCard.innerHTML = `
+Babyy, My Love, Momma, Wairimu…
+
+While the world rushed to buy roses that will dry in a few days
+and chocolates that disappear by tomorrow…
+
+I sat down.
+
+And I built something.
+
+Not because I couldn’t buy those things.
+Not because I’m doing the bare minimum.
+
+But because I know your worth.
+
+And your worth isn’t seasonal.
+
+Flowers fade.
+Chocolate melts.
+Trends move on.
+
+But intention?
+
+Intention lasts.
+
+I didn’t want to impress you with something temporary.
+I wanted to show you that when I choose you,
+
+I choose you with thought.
+With time.
+With effort.
+
+Anyone can spend money.
+Not everyone will spend hours building something just to make you feel seen.
+
+I’m not here to compete with Instagram couples.
+I’m not here to perform love for an audience.
+
+I’m here to build something real.
+Something steady.
+Something intentional.
+
+When I say I love you,
+
+it isn’t noise.
+
+It’s a decision.
+
+And one day 
+when I’m stable,
+when I’m standing fully on my own,
+when I’m no longer dependent on anyone 
+
+I will spoil you in ways that feel effortless.
+
+Not to prove anything.
+Not to show off.
+
+But because you deserve abundance.
+
+And until that day comes?
+
+I will show up.
+
+Consistently.
+Calmly.
+Fully.
+
+No pressure.
+No pretending.
+
+Just me.
+Choosing you.
+Over and over again.
+
+We won’t let social media rush us.
+We won’t let outside noise shape us.
+
+We’ll grow.
+We’ll evolve.
+We’ll build quietly.
+
+And when people finally notice?
+
+It’ll already be solid.
+
+I don’t want temporary excitement with you.
+
+I want depth.
+I want peace.
+I want fire.
+I want growth.
+I want us.
+
+Forever doesn’t scare me when it’s you.
+
+And I don’t speak lightly.
+
+I am intentional 
+with my time,
+with my energy,
+with my heart.
+
+And I give that to you.
+
+Always.
+`;
+}
+}
+
+// Chapter toggle
+let mode="soft";
+function toggleMode(){
+if(mode==="soft"){
+document.getElementById("chapter2").innerHTML=
+"When you’re close… tension builds slowly. Quiet. Intense. Controlled. Babyy, Wairimu.";
+mode="dark";
+}else{
+document.getElementById("chapter2").innerHTML=
+"The world fades when you’re near. I want to tease, hold, and show you how chosen you are, Babyy, Wairimu.";
+mode="soft";
+}
+}
+
+// Chemistry
+let chemistry=0;
+function increase(){
+chemistry+=10;
+if(chemistry>100)chemistry=100;
+document.getElementById("chemistry").innerText=chemistry+"%";
+if(chemistry===100){document.getElementById("secret").style.display="block";
+secretCard.innerHTML="Babyy, Wairimu… secrets for you only: every heartbeat, every glance… mine forever.";}
+}
+
+// Pictures
+const picMessages=[
+"My Babyy… can you feel me smiling at this moment?",
+"Momma, you make every memory burn brighter.",
+"Wairimu… every glance reminds me you’re mine forever."
+];
+function showPicMessage(i){document.getElementById("picMessage").innerText=picMessages[i];}
+
+// Whispers
+const whispers=[
+"My Babyy…",
+"I’m not going anywhere.",
+"You’re permanently mine.",
+"I choose you daily, My Love.",
+"Forever is light with you, Momma.",
+"Stay close, Wairimu."
+];
+document.addEventListener("click",()=>{
+let w=whispers[Math.floor(Math.random()*whispers.length)];
+let el=document.getElementById("whisper");
+el.innerText=w;
+el.style.opacity=1;
+setTimeout(()=>{el.style.opacity=0},2000);
+});
+
+// Lock forever
+function lockForever(){
+document.getElementById("foreverText").innerHTML="Wairimu, you are my Valentine forever ❤️<br>Brayson Mania — your mannz";
+}
+</script>
+
+</body>
+</html>
